@@ -101,6 +101,9 @@ test.describe('Operación del parqueadero (avance 3)', () => {
 
     const codigo = await registrarEntrada(page, placa);
     await expect(page.locator('.papel')).toContainText('Sí, sin cobro');
+    // El tiquete impreso lleva el horario de atención configurado
+    await expect(page.locator('.papel .horario')).toContainText('Horario de atención');
+    await expect(page.locator('.papel .horario')).toContainText(/(Lunes|Todos los días).* (de \d|las 24 horas|: cerrado)/);
 
     await page.goto(`/movimientos/salida?codigo=${codigo}`);
     await expect(page.getByText('Mensualidad vigente: no se cobra el tiempo.')).toBeVisible();

@@ -17,6 +17,8 @@ dt { color: #555; }
 dd { margin: 0; font-weight: 600; text-align: right; }
 dl .total { font-size: 1.1rem; border-top: 1px solid #000; margin-top: 6px; padding-top: 6px; }
 .pie { margin-top: 12px; font-size: 0.75rem; color: #555; }
+.horario { display: flex; flex-direction: column; gap: 2px; font-size: 0.75rem; }
+.horario b { font-size: 0.8rem; margin-bottom: 2px; }
 
 @media print {
   .papel { box-shadow: none; border-radius: 0; max-width: 80mm; padding: 0; }

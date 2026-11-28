@@ -8,6 +8,7 @@ import { ApiService } from '../../../core/api.service';
 import { AuthService } from '../../../core/auth.service';
 import { mensajeError } from '../../../core/errores';
 import { tiempo, pesos } from '../../../core/formato';
+import { resumenHorario } from '../../../core/horarios';
 import { Parqueadero, Tiquete } from '../../../core/models';
 import { CodigoBarrasComponent } from '../../../shared/codigo-barras/codigo-barras.component';
 import { ModalComponent } from '../../../shared/modal/modal.component';
@@ -29,6 +30,8 @@ export class TiqueteComponent implements OnInit {
 
   protected tiquete = signal<Tiquete | null>(null);
   protected parqueadero = signal<Parqueadero | null>(null);
+  /** Horario de atención resumido para imprimirlo: ["Lunes a Viernes de 8 am a 10 pm", ...] */
+  protected horario = signal<string[]>([]);
   protected error = signal('');
   protected tiempo = tiempo;
   protected pesos = pesos;
@@ -42,6 +45,7 @@ export class TiqueteComponent implements OnInit {
 
   ngOnInit(): void {
     this.api.parqueadero().subscribe((p) => this.parqueadero.set(p));
+    this.api.horarios().subscribe((h) => this.horario.set(resumenHorario(h)));
     this.api.tiquete(this.codigo()).subscribe({
       next: (t) => this.tiquete.set(t),
       error: (e: HttpErrorResponse) =>

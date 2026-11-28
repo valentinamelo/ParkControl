@@ -29,7 +29,7 @@ Para terminar el turno pulsa **Cerrar sesión**, abajo en el menú. Si alguien m
    - **Ya está dentro:** no se puede registrar dos veces; te lleva a su salida si lo necesitas.
 3. A la derecha aparecen los espacios libres para ese tipo de vehículo. El elegido está en amarillo; toca otro si quieres cambiarlo.
 4. Pulsa **Registrar y generar tiquete**.
-5. Pulsa **Imprimir** y entrega el tiquete al conductor. El código empieza por **C** si es carro o **M** si es moto, seguido de 8 letras y números al azar, para que nadie pueda adivinar el código de otro vehículo.
+5. Pulsa **Imprimir** y entrega el tiquete al conductor. El código empieza por **C** si es carro o **M** si es moto, seguido de 8 letras y números al azar, para que nadie pueda adivinar el código de otro vehículo. El tiquete lleva en el encabezado el nombre, NIT, dirección y teléfono del parqueadero, y al final el **horario de atención** (por ejemplo, "Lunes a Viernes de 8 am a 10 pm"), tomados de Configuración → Parqueadero y Configuración → Horarios.
 
 Si el parqueadero está fuera del horario de atención, el trabajador no puede registrar la entrada. El administrador ve el botón **Registrar de todas formas**.
 
