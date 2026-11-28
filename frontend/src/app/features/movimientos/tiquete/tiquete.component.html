@@ -65,6 +65,16 @@
     } @else {
       <p class="pie centro">{{ t.codigo }} · Gracias por su visita</p>
     }
+
+    @if (horario().length) {
+      <hr />
+      <section class="horario centro" aria-label="Horario de atención">
+        <b>Horario de atención</b>
+        @for (linea of horario(); track linea) {
+          <span>{{ linea }}</span>
+        }
+      </section>
+    }
   </article>
 } @else if (!error()) {
   <p class="nota">Cargando tiquete…</p>
