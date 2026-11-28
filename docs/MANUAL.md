@@ -17,6 +17,8 @@ Hay dos tipos de usuario:
 
 Para terminar el turno pulsa **Cerrar sesión**, abajo en el menú. Si alguien más va a usar el computador, ciérrala siempre: todo lo que se registre queda a tu nombre.
 
+Para cambiar tu contraseña pulsa **Cambiar contraseña**, abajo en el menú: escribe la actual, la nueva (mínimo 8 caracteres, que no sean solo números ni una contraseña común) y repítela. Te recomendamos cambiarla la primera vez que entres.
+
 ---
 
 ## 2. Registrar la entrada de un vehículo

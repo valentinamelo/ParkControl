@@ -17,6 +17,7 @@ export class LoginComponent {
 
   protected cargando = signal(false);
   protected error = signal('');
+  protected verClave = signal(false);
 
   protected form = inject(FormBuilder).nonNullable.group({
     email: ['', [Validators.required, Validators.email]],

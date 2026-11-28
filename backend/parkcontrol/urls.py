@@ -11,7 +11,7 @@ from apps.espacios.views import EspacioViewSet, ZonaViewSet
 from apps.mensualidades.views import MensualidadViewSet, PlanMensualViewSet
 from apps.operaciones.views import TiqueteViewSet
 from apps.reportes.views import BitacoraView, bitacora_acciones, dashboard_resumen, reporte_ingresos
-from apps.usuarios.views import LoginView, UsuarioViewSet, me
+from apps.usuarios.views import LoginView, UsuarioViewSet, cambiar_clave, me
 from apps.vehiculos.views import ClienteViewSet, VehiculoViewSet
 
 router = DefaultRouter()
@@ -40,6 +40,7 @@ urlpatterns = [
     path("api/auth/login/", LoginView.as_view(), name="login"),
     path("api/auth/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
     path("api/auth/me/", me, name="me"),
+    path("api/auth/cambiar-clave/", cambiar_clave, name="cambiar-clave"),
     path("api/parqueadero/", parqueadero, name="parqueadero"),
     path("api/dashboard/resumen/", dashboard_resumen, name="dashboard-resumen"),
     path("api/reportes/ingresos/", reporte_ingresos, name="reporte-ingresos"),

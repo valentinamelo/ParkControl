@@ -4,3 +4,7 @@
 .marca i { color: var(--amarillo); background: var(--negro); padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 1.3rem; }
 .marca p { color: var(--texto-suave); font-size: 0.875rem; }
 .btn-bloque { margin-top: 8px; }
+.con-ojo { position: relative; }
+.con-ojo .input { padding-right: 42px; }
+.ojo { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); border: 0; background: none; padding: 6px 8px; color: var(--texto-suave); cursor: pointer; }
+.ojo:hover { color: var(--negro); }

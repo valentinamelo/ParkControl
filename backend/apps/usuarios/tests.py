@@ -140,3 +140,45 @@ class UsuariosTests(ApiTestBase):
         trabajador = Usuario.objects.get(email="trabajador@parkcontrol.com")
         self.client.patch(f"/api/usuarios/{trabajador.pk}/", {"last_name": "Turno 2"}, format="json")
         self.assertTrue(Bitacora.objects.filter(accion="EDITAR_USUARIO", usuario__email="admin@parkcontrol.com").exists())
+
+
+class CambiarClaveTests(ApiTestBase):
+    """Cada usuario cambia su propia contraseña."""
+
+    URL = "/api/auth/cambiar-clave/"
+
+    def cambiar(self, actual="Trabajador123*", nueva="Parqueo#2026", confirmacion=None):
+        datos = {"actual": actual, "nueva": nueva, "confirmacion": confirmacion or nueva}
+        return self.client.post(self.URL, datos, format="json")
+
+    def test_trabajador_cambia_su_clave(self):
+        self.como_trabajador()
+        r = self.cambiar()
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertEqual(self.login("trabajador@parkcontrol.com", "Trabajador123*").status_code, 401)
+        self.assertEqual(self.login("trabajador@parkcontrol.com", "Parqueo#2026").status_code, 200)
+        self.assertTrue(Bitacora.objects.filter(accion="CAMBIAR_CLAVE", detalle="trabajador@parkcontrol.com").exists())
+
+    def test_admin_tambien_puede(self):
+        self.como_admin()
+        self.assertEqual(self.cambiar(actual="Admin123*").status_code, 200)
+
+    def test_clave_actual_incorrecta(self):
+        self.como_trabajador()
+        r = self.cambiar(actual="otra")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("actual", r.data)
+        self.assertEqual(self.login("trabajador@parkcontrol.com", "Trabajador123*").status_code, 200)
+
+    def test_confirmacion_distinta(self):
+        self.como_trabajador()
+        self.assertIn("confirmacion", self.cambiar(confirmacion="Parqueo#2027").data)
+
+    def test_clave_insegura_o_igual(self):
+        self.como_trabajador()
+        self.assertIn("nueva", self.cambiar(nueva="123").data)  # corta y solo números
+        self.assertIn("nueva", self.cambiar(nueva="password123").data)  # muy común
+        self.assertIn("nueva", self.cambiar(nueva="Trabajador123*").data)  # la misma
+
+    def test_requiere_sesion(self):
+        self.assertEqual(self.cambiar().status_code, 401)

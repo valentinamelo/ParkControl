@@ -7,7 +7,7 @@ from apps.reportes.bitacora import BitacoraMixin, registrar
 
 from .models import Usuario
 from .permissions import EsAdministrador
-from .serializers import LoginSerializer, UsuarioAdminSerializer, UsuarioSerializer
+from .serializers import CambiarClaveSerializer, LoginSerializer, UsuarioAdminSerializer, UsuarioSerializer
 
 
 class LoginView(TokenObtainPairView):
@@ -20,6 +20,19 @@ class LoginView(TokenObtainPairView):
 def me(request):
     """GET /api/auth/me/ -> datos del usuario autenticado."""
     return Response(UsuarioSerializer(request.user).data)
+
+
+@api_view(["POST"])
+def cambiar_clave(request):
+    """
+    POST /api/auth/cambiar-clave/  {actual, nueva, confirmacion}
+    Cualquier usuario autenticado cambia su propia contraseña.
+    """
+    serializer = CambiarClaveSerializer(data=request.data, context={"request": request})
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    registrar(request.user, "CAMBIAR_CLAVE", request.user.email)
+    return Response({"detail": "Contraseña actualizada."})
 
 
 class UsuarioViewSet(BitacoraMixin, viewsets.ModelViewSet):

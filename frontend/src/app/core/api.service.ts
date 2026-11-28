@@ -158,6 +158,11 @@ export class ApiService {
     return this.http.patch<Horario>(`${this.url}/horarios/${id}/`, datos);
   }
 
+  /** El usuario que inició sesión cambia su propia contraseña. */
+  cambiarClave(datos: { actual: string; nueva: string; confirmacion: string }): Observable<{ detail: string }> {
+    return this.http.post<{ detail: string }>(`${this.url}/auth/cambiar-clave/`, datos);
+  }
+
   parqueadero(): Observable<Parqueadero> {
     return this.http.get<Parqueadero>(`${this.url}/parqueadero/`);
   }
