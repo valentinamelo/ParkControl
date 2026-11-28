@@ -17,7 +17,7 @@ export function placaAleatoria(tipo: 'Carro' | 'Moto' = 'Carro'): string {
 export async function iniciarSesion(page: Page, usuario: { email: string; clave: string }): Promise<void> {
   await page.goto('/login');
   await page.getByLabel('Correo electrónico').fill(usuario.email);
-  await page.getByLabel('Contraseña').fill(usuario.clave);
+  await page.getByLabel('Contraseña', { exact: true }).fill(usuario.clave);
   await page.getByRole('button', { name: 'Iniciar sesión' }).click();
   await expect(page).not.toHaveURL(/login/);
 }

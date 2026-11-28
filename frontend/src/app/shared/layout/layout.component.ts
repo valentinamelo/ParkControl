@@ -1,8 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { AuthService } from '../../core/auth.service';
 import { Rol } from '../../core/models';
+import { CambiarClaveComponent } from '../cambiar-clave/cambiar-clave.component';
 import { NotificacionesComponent } from '../notificaciones/notificaciones.component';
 
 interface ItemMenu {
@@ -24,12 +25,13 @@ const MENU: ItemMenu[] = [
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, NotificacionesComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NotificacionesComponent, CambiarClaveComponent],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css',
 })
 export class LayoutComponent {
   protected auth = inject(AuthService);
+  protected modalClave = signal(false);
 
   /** El menú solo muestra las opciones permitidas para el rol del usuario. */
   protected menu = computed(() => {

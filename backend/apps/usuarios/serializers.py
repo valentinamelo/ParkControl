@@ -80,3 +80,34 @@ class UsuarioAdminSerializer(serializers.ModelSerializer):
         if password:
             instance.set_password(password)
         return super().update(instance, validated_data)
+
+
+class CambiarClaveSerializer(serializers.Serializer):
+    """El usuario cambia su propia contraseña: debe confirmar la actual."""
+
+    actual = serializers.CharField(write_only=True, style={"input_type": "password"})
+    nueva = serializers.CharField(write_only=True, style={"input_type": "password"})
+    confirmacion = serializers.CharField(write_only=True, style={"input_type": "password"})
+
+    def validate_actual(self, valor):
+        if not self.context["request"].user.check_password(valor):
+            raise serializers.ValidationError("La contraseña actual no es correcta.")
+        return valor
+
+    def validate(self, attrs):
+        usuario = self.context["request"].user
+        if attrs["nueva"] != attrs["confirmacion"]:
+            raise serializers.ValidationError({"confirmacion": "Las contraseñas no coinciden."})
+        if attrs["nueva"] == attrs["actual"]:
+            raise serializers.ValidationError({"nueva": "La nueva contraseña debe ser distinta de la actual."})
+        try:
+            validate_password(attrs["nueva"], usuario)
+        except DjangoValidationError as e:
+            raise serializers.ValidationError({"nueva": list(e.messages)})
+        return attrs
+
+    def save(self, **kwargs):
+        usuario = self.context["request"].user
+        usuario.set_password(self.validated_data["nueva"])
+        usuario.save(update_fields=["password"])
+        return usuario

@@ -175,6 +175,7 @@ Avance 1:
 | `/api/auth/login/` | POST | `{email, password}` → `{access, refresh, usuario}` |
 | `/api/auth/refresh/` | POST | Renueva el token de acceso |
 | `/api/auth/me/` | GET | Usuario autenticado |
+| `/api/auth/cambiar-clave/` | POST | El usuario cambia su propia contraseña (`actual`, `nueva`, `confirmacion`) |
 | `/api/espacios/?estado=&tipo=` | GET | Espacios con su ocupante |
 | `/api/zonas/` | GET | Zonas |
 | `/api/vehiculos/?placa=` | GET | Vehículos, búsqueda por placa |

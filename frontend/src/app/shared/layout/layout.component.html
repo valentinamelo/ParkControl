@@ -16,6 +16,9 @@
         <span>{{ usuario.rol_display }}</span>
       </div>
     }
+    <button class="enlace" type="button" (click)="modalClave.set(true)">
+      <i aria-hidden="true" class="fa-solid fa-key"></i>Cambiar contraseña
+    </button>
     <button class="enlace salir" type="button" (click)="auth.logout()">
       <i aria-hidden="true" class="fa-solid fa-right-from-bracket"></i>Cerrar sesión
     </button>
@@ -27,3 +30,7 @@
 </div>
 
 <app-notificaciones />
+
+@if (modalClave()) {
+  <app-cambiar-clave (cerrar)="modalClave.set(false)" />
+}
